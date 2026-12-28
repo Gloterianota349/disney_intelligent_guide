@@ -1,0 +1,9 @@
+# Staging follows the "staging" branch, production follows "main".
+services:
+  - {type: web, name: mk-staging, runtime: docker, branch: staging, healthCheckPath: /api/health, autoDeployTrigger: checksPass,
+     envVars: [{key: APP_ENV, value: staging}, {key: DATABASE_URL, fromDatabase: {name: mk-db-staging, property: connectionString}}]}
+  - {type: web, name: mk-production, runtime: docker, branch: main, healthCheckPath: /api/health, autoDeployTrigger: checksPass,
+     envVars: [{key: APP_ENV, value: production}, {key: DATABASE_URL, fromDatabase: {name: mk-db-production, property: connectionString}}]}
+databases:
+  - {name: mk-db-staging}
+  - {name: mk-db-production}

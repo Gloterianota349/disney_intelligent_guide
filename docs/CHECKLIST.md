@@ -1,0 +1,43 @@
+# Steps (spec section 5)
+- [ ] 1 Foundation: built; CI run and deployment pending
+- [ ] 2 Data sources
+- [ ] 3 Database model
+- [ ] 4 Attractions
+- [ ] 5 Geography
+- [ ] 6 Park hours
+- [ ] 7 Entertainment
+- [ ] 8 Restaurants
+- [ ] 9 Weather
+- [ ] 10 Ingestion
+- [ ] 11 Frontend
+- [ ] 12 Questionnaire
+- [ ] 13 Preferences
+- [ ] 14 Dining
+- [ ] 15 Lightning Lane
+- [ ] 16 Itinerary engine
+- [ ] 17 Manual editing
+- [ ] 18 MVP release
+- [ ] 19 Live waits
+- [ ] 20 Status monitoring
+- [ ] 21 Wait prediction
+- [ ] 22 Optimizer
+- [ ] 23 Plan comparison
+- [ ] 24 Real-time replanning
+- [ ] 25 Stability
+- [ ] 26 Day mode
+- [ ] 27 Map
+- [ ] 28 Notifications
+- [ ] 29 Contextual actions
+- [ ] 30 Advanced dining
+- [ ] 31 Advanced Lightning Lane
+- [ ] 32 Groups
+- [ ] 33 Accessibility
+- [ ] 34 Disruptions
+- [ ] 35 Historical learning
+- [ ] 36 Feedback
+- [ ] 37 Admin
+- [ ] 38 Security and legal
+- [ ] 39 Reliability
+- [ ] 40 QA
+- [ ] 41 Launch
+- [ ] 42 Final product

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magic Kingdom Companion</title>
+<style>
+:root{--bg:#f3f6fb;--ink:#14213d;--line:#c9d3e6;--ok:#146c4a;--bad:#a32d2d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101a30;--ink:#e8eefb;--line:#32415f;--ok:#6fd6a8;--bad:#ff9d9d;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Trebuchet MS",Verdana,sans-serif}
+main{max-width:34rem;margin:auto;padding:2rem 1.25rem}
+h1{font:700 2rem/1.15 Georgia,serif}h2{font-size:1.1rem;margin-top:2rem}
+li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+ul{padding:0}.ok{color:var(--ok)}.bad{color:var(--bad)}small{display:block;margin-top:2rem}
+</style>
+<main>
+<h1>Magic Kingdom Companion</h1>
+<p>Trip planning is not available yet. This page shows that the foundation is running.</p>
+<h2>System status</h2>
+<ul id="system" aria-live="polite"><li>Checking…</li></ul>
+<h2>Park information</h2>
+<ul><li><span>Hours, shows, attractions</span><span>Not connected</span></li>
+<li><span>Wait times</span><span>Not connected</span></li>
+<li><span>Weather</span><span>Not connected</span></li></ul>
+<small>Independent project. Not affiliated with or endorsed by Disney.</small>
+</main>
+<script>
+const list=document.getElementById("system");
+function row(name,value,good){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=name;b.textContent=value;b.className=good?"ok":"bad";li.append(a,b);list.append(li)}
+fetch("/api/health").then(r=>r.json()).then(h=>{list.textContent="";row("Server","Running",true);row("Database",h.database==="ok"?"Connected":"Unavailable",h.database==="ok");row("Environment",h.environment,true);row("Version",h.version,true)}).catch(()=>{list.textContent="";row("Server","Unreachable. Reload to try again.",false)});
+</script></html>
